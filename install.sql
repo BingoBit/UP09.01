@@ -1,0 +1,35 @@
+CREATE DATABASE IF NOT EXISTS up_web CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE up_web;
+
+CREATE TABLE IF NOT EXISTS groups (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  number VARCHAR(50) NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  login VARCHAR(50) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  role VARCHAR(20) NOT NULL DEFAULT 'student',
+  last_name VARCHAR(80) NOT NULL DEFAULT '',
+  first_name VARCHAR(80) NOT NULL DEFAULT '',
+  email VARCHAR(100) NOT NULL DEFAULT '',
+  group_id INT NULL
+);
+
+CREATE TABLE IF NOT EXISTS lessons (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  group_id INT NOT NULL,
+  teacher_id INT NOT NULL,
+  day DATE NOT NULL,
+  topic VARCHAR(200) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS attendance (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  lesson_id INT NOT NULL,
+  student_id INT NOT NULL,
+  status ENUM('P','N','U') NOT NULL DEFAULT 'P',
+  grade VARCHAR(5) NOT NULL DEFAULT '',
+  UNIQUE KEY uniq_student_lesson (student_id, lesson_id)
+);

@@ -1,0 +1,181 @@
+html { color-scheme: light; background: #efe1c6; }
+* { box-sizing: border-box; }
+body {
+  font-family: "Trebuchet MS", Tahoma, sans-serif;
+  font-size: 20px;
+  line-height: 1.4;
+  background: #efe1c6;
+  color: #2a1d14;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 28px 48px 36px;
+  border-left: 10px solid #b33a3a;
+  min-height: 100vh;
+}
+h1 {
+  font-family: Palatino, "Palatino Linotype", Georgia, serif;
+  font-size: 40px;
+  font-weight: normal;
+  margin: 8px 0 10px;
+  color: #6b1d28;
+}
+h2 {
+  font-family: Palatino, "Palatino Linotype", Georgia, serif;
+  font-size: 26px;
+  font-weight: normal;
+  margin: 0 0 14px;
+  color: #6b1d28;
+}
+a { color: #8a3b12; }
+a:hover { color: #6b1d28; }
+.muted { color: #6e5846; }
+.top {
+  background: #6b1d28;
+  color: #f3e2b8;
+  padding: 16px 22px;
+  margin: 0 -28px 28px -36px;
+  font-size: 20px;
+}
+.top a { color: #f3e2b8; margin: 0 6px; }
+.top a:hover { color: #fff; }
+.err { color: #9b1c1c; font-weight: bold; }
+.ok { color: #2f6b3a; font-weight: bold; }
+.card {
+  background: #fbf3e0;
+  border: 2px solid #c9ae7a;
+  padding: 20px 22px;
+  margin: 18px 0 28px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fffaf0;
+  margin: 14px 0 28px;
+  border: 2px solid #8a6a3b;
+  font-size: 19px;
+}
+th, td {
+  padding: 12px 14px;
+  text-align: left;
+  border: 1px solid #d7c39a;
+  vertical-align: middle;
+}
+td:first-child { white-space: nowrap; }
+th {
+  background: #6b1d28;
+  color: #f3e2b8;
+  font-weight: normal;
+  font-size: 18px;
+}
+th.sortable { cursor: pointer; user-select: none; }
+th.sortable:hover { background: #8a2a38; }
+th.sort-asc::after,
+th.sort-desc::after { font-size: 14px; color: #f3e2b8; }
+th.sort-asc::after { content: " ▲"; }
+th.sort-desc::after { content: " ▼"; }
+tr:nth-child(even) td { background: #f4e6c8; }
+tr:hover td { background: #ead7a4; }
+input, select {
+  font-family: inherit;
+  font-size: 18px;
+  padding: 10px 12px;
+  margin: 8px 8px 8px 0;
+  border: 2px solid #b3945c;
+  background: #fffaf0;
+  color: #2a1d14;
+}
+button {
+  font-family: inherit;
+  font-size: 18px;
+  padding: 10px 20px;
+  border: 2px solid #4a141c;
+  background: #8a2a38;
+  color: #fff8e6;
+  cursor: pointer;
+}
+button:hover { background: #6b1d28; }
+.inline { display: inline; margin: 0; }
+.inline button {
+  background: #7a2b16;
+  border-color: #4a1410;
+}
+.inline button:hover { background: #5c1c10; }
+.P { color: #246338; font-weight: bold; }
+.N { color: #9b1c1c; font-weight: bold; }
+.U { color: #8a5a10; font-weight: bold; }
+.pager { margin: 8px 0 28px; font-size: 22px; }
+.pager a, .pager b { margin-right: 12px; }
+.card input, .card select { display: block; width: 100%; max-width: 460px; }
+body.auth {
+  max-width: 440px;
+  margin: 64px auto;
+  padding: 28px 28px 36px;
+  border: 3px double #6b1d28;
+  border-left: 10px solid #b33a3a;
+  background: #fbf3e0;
+  min-height: 0;
+}
+body.auth input, body.auth select, body.auth button { display: block; width: 100%; }
+body.auth button { margin-top: 8px; }
+
+@media (max-width: 640px) {
+  .top { white-space: normal; }
+  body:not(.auth) > form { white-space: normal; }
+  body:not(.auth) > form select,
+  body:not(.auth) > form input,
+  body:not(.auth) > form button {
+    display: block;
+    width: 100%;
+    max-width: none;
+  }
+  table { display: block; overflow-x: auto; }
+  td:first-child { white-space: normal; }
+}
+
+
+/* Подписи и клавиатурная доступность форм. */
+label {
+  display: inline-block;
+  margin: 6px 10px 4px 0;
+  color: #2a1d14;
+}
+.card label, body.auth label {
+  display: block;
+  margin: 10px 0 2px;
+  font-weight: bold;
+}
+input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible {
+  outline: 3px solid #1d5e91;
+  outline-offset: 3px;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (min-width: 641px) and (max-width: 900px) {
+  body {
+    padding-left: 22px;
+    padding-right: 22px;
+    font-size: 18px;
+  }
+  .top {
+    margin-left: -22px;
+    margin-right: -22px;
+    padding: 14px 18px;
+    font-size: 18px;
+  }
+  th, td {
+    padding: 9px 10px;
+  }
+  table {
+    font-size: 17px;
+  }
+}
